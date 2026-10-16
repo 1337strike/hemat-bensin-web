@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/* Palet: aspal, beton, marka jalan kuning, layar pompa SPBU */
+@theme {
+  --color-ink: #1e2a2f;
+  --color-ink-soft: #4a5a60;
+  --color-paper: #eceeeb;
+  --color-surface: #f7f8f6;
+  --color-line: #c7cfcc;
+  --color-road: #f2c230;
+  --color-road-dark: #c99a12;
+  --color-pump: #1a1d1f;
+  --color-led: #ffb238;
+  --color-led-dim: #6b5226;
+  --color-danger: #b3261e;
+  --color-ok: #2f6b3e;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+}
+
+/* Marka jalan putus-putus, dipakai sebagai pembatas */
+.road-dash-v {
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-road) 0 28px,
+    transparent 28px 52px
+  );
+  background-size: 6px 52px;
+  background-repeat: repeat-y;
+}
+
+.road-dash-h {
+  background-image: linear-gradient(
+    to right,
+    var(--color-road) 0 28px,
+    transparent 28px 52px
+  );
+  background-size: 52px 6px;
+  background-repeat: repeat-x;
+}
+
+/* Angka di layar pompa */
+.led {
+  color: var(--color-led);
+  text-shadow: 0 0 12px rgb(255 178 56 / 0.35);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.field {
+  width: 100%;
+  border: 1.5px solid var(--color-line);
+  background: white;
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  font-size: 1rem;
+  color: var(--color-ink);
+}
+
+.field:focus-visible,
+.btn:focus-visible,
+.link:focus-visible,
+.chip:focus-visible {
+  outline: 3px solid var(--color-road);
+  outline-offset: 2px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.btn-primary {
+  background: var(--color-road);
+  color: var(--color-ink);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #e5b51f;
+}
+
+.btn-google {
+  background: white;
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-line);
+}
+
+.btn-google:hover:not(:disabled) {
+  border-color: var(--color-ink-soft);
+}
+
+.link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--color-road-dark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.chip {
+  border: 1.5px solid var(--color-line);
+  background: white;
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
